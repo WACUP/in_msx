@@ -151,7 +151,7 @@ int Init(void)
     /*preferences = (prefsDlgRecW*)SafeMalloc(sizeof(prefsDlgRecW));
     if (preferences)
     {
-        preferences->hInst = GetModuleHandleW(GetPaths()->wacup_core_dll);
+        preferences->hInst = GetCoreDll(0);
         preferences->dlgID = IDD_TABBED_PREFS_DIALOG;
         preferences->name = LngStringDup(IDS_NSF);
         preferences->proc = ConfigDialogProc;
@@ -161,8 +161,8 @@ int Init(void)
         AddPrefsPage((WPARAM)preferences, TRUE);
     }
 
-    InputAddPrefsPage(&preferences, GetModuleHandleW(GetPaths()->wacup_core_dll),
-    IDD_TABBED_PREFS_DIALOG, (void*)ConfigDialogProc, LngStringDup(IDS_NSF), 99);*/
+    InputAddPrefsPage(&preferences, GetCoreDll(0), IDD_TABBED_PREFS_DIALOG,
+                     (void*)ConfigDialogProc, LngStringDup(IDS_NSF), 99);*/
 
     return IN_INIT_SUCCESS;
 }
@@ -212,7 +212,7 @@ extern "C" __declspec(dllexport) int winampUseUnifiedFileInfoDlg(const wchar_t* 
 // The window you return will recieve WM_COMMAND, IDOK/IDCANCEL messages when the user clicks OK or Cancel.
 // when the user edits a field which is duplicated in another pane, do a SendMessage(GetParent(hwnd),WM_USER,(WPARAM)L"fieldname",(LPARAM)L"newvalue");
 // this will be broadcast to all panes (including yours) as a WM_USER.
-extern "C" __declspec(dllexport) HWND winampAddUnifiedFileInfoPane(int n, const wchar_t* filename, HWND parent, wchar_t* name, size_t namelen)
+extern "C" __declspec(dllexport) HWND winampAddUnifiedFileInfoPane(const int n, const wchar_t* filename, HWND parent, wchar_t* name, const size_t namelen)
 {
     return NULL;
 }

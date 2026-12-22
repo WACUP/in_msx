@@ -608,7 +608,7 @@ void MSXPLUG_get_channel_output_config(void)
     switch(CONFIG_get_int(cfg,"STEREO"))
     {
     case 0: /* AUTO */ 
-      NCH = current_kss->stereo||(CONFIG_get_int(cfg,"OPLL_STEREO")&&current_kss->fmpac)?2:1;
+      NCH = (current_kss?current_kss->stereo||(CONFIG_get_int(cfg,"OPLL_STEREO")&&current_kss->fmpac)?2:1:2);
       break;
 
     case 1: /* msx */
